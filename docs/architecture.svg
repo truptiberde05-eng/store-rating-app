@@ -1,0 +1,69 @@
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, Segoe UI, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1f2430">1. Big picture</text>
+
+  <rect x="20" y="44" width="200" height="86" rx="10" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="120" y="76" text-anchor="middle" font-weight="700" fill="#3730a3">React (browser)</text>
+  <text x="120" y="98" text-anchor="middle" fill="#3730a3">pages + forms + token</text>
+  <text x="120" y="116" text-anchor="middle" fill="#3730a3">in localStorage</text>
+
+  <rect x="280" y="44" width="200" height="86" rx="10" fill="#ecfdf5" stroke="#059669"/>
+  <text x="380" y="76" text-anchor="middle" font-weight="700" fill="#065f46">Express API</text>
+  <text x="380" y="98" text-anchor="middle" fill="#065f46">authenticate &#8594; authorize</text>
+  <text x="380" y="116" text-anchor="middle" fill="#065f46">&#8594; controller</text>
+
+  <rect x="540" y="44" width="200" height="86" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="640" y="76" text-anchor="middle" font-weight="700" fill="#9a3412">PostgreSQL</text>
+  <text x="640" y="98" text-anchor="middle" fill="#9a3412">users | stores</text>
+  <text x="640" y="116" text-anchor="middle" fill="#9a3412">ratings</text>
+
+  <line x1="220" y1="78" x2="278" y2="78" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="480" y1="78" x2="538" y2="78" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="250" y="68" text-anchor="middle" font-size="12" fill="#475569">HTTP+JWT</text>
+  <text x="510" y="68" text-anchor="middle" font-size="12" fill="#475569">SQL</text>
+
+  <text x="20" y="176" font-size="16" font-weight="700" fill="#1f2430">2. Tables and relationships</text>
+
+  <rect x="20" y="192" width="200" height="150" rx="8" fill="#fff" stroke="#4f46e5"/>
+  <rect x="20" y="192" width="200" height="30" rx="8" fill="#4f46e5"/>
+  <text x="120" y="212" text-anchor="middle" font-weight="700" fill="#fff">users</text>
+  <text x="32" y="242" fill="#1f2430">id (PK)</text>
+  <text x="32" y="262" fill="#1f2430">name, email (unique)</text>
+  <text x="32" y="282" fill="#1f2430">password_hash, address</text>
+  <text x="32" y="302" fill="#1f2430">role: ADMIN | USER |</text>
+  <text x="32" y="322" fill="#1f2430">      STORE_OWNER</text>
+
+  <rect x="280" y="192" width="200" height="150" rx="8" fill="#fff" stroke="#059669"/>
+  <rect x="280" y="192" width="200" height="30" rx="8" fill="#059669"/>
+  <text x="380" y="212" text-anchor="middle" font-weight="700" fill="#fff">stores</text>
+  <text x="292" y="242" fill="#1f2430">id (PK)</text>
+  <text x="292" y="262" fill="#1f2430">name, email (unique)</text>
+  <text x="292" y="282" fill="#1f2430">address</text>
+  <text x="292" y="302" fill="#1f2430">owner_id (FK &#8594; users.id)</text>
+
+  <rect x="540" y="192" width="200" height="150" rx="8" fill="#fff" stroke="#ea580c"/>
+  <rect x="540" y="192" width="200" height="30" rx="8" fill="#ea580c"/>
+  <text x="640" y="212" text-anchor="middle" font-weight="700" fill="#fff">ratings</text>
+  <text x="552" y="242" fill="#1f2430">id (PK)</text>
+  <text x="552" y="262" fill="#1f2430">user_id (FK &#8594; users.id)</text>
+  <text x="552" y="282" fill="#1f2430">store_id (FK &#8594; stores.id)</text>
+  <text x="552" y="302" fill="#1f2430">rating (1 to 5)</text>
+  <text x="552" y="322" fill="#1f2430">UNIQUE(user_id, store_id)</text>
+
+  <line x1="280" y1="302" x2="222" y2="302" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="251" y="294" text-anchor="middle" font-size="12" fill="#475569">owns</text>
+  <line x1="540" y1="262" x2="482" y2="262" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="511" y="254" text-anchor="middle" font-size="12" fill="#475569">about</text>
+  <path d="M640 342 L640 372 L120 372 L120 344" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="380" y="366" text-anchor="middle" font-size="12" fill="#475569">written by</text>
+
+  <text x="20" y="412" font-size="13" fill="#475569">One user has many ratings. One store has many ratings. One owner can own many stores.</text>
+  <text x="20" y="434" font-size="13" fill="#475569">users &#8596; stores is many-to-many THROUGH ratings (a "join table" with an extra column: the stars).</text>
+  <text x="20" y="456" font-size="13" fill="#475569">The UNIQUE pair means a user can rate a store only once; rating again updates the same row.</text>
+</svg>
